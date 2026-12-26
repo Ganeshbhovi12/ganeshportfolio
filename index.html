@@ -5,6 +5,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Ganesh K | Photographer & Videographer — Cinematic Portfolio</title>
+  <!-- Link preview (WhatsApp, Facebook, LinkedIn, X) -->
+  <meta name="description" content="I’m Ganesh K — a photographer and videographer creating cinematic visuals that tell real stories. I capture emotions, stories, and moments through creative visuals.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ganeshportfolio-nni5.vercel.app/">
+  <meta property="og:title" content="Photographer &amp; Videographer with Ganesh K">
+  <meta property="og:description" content="I’m Ganesh K — a photographer and videographer creating cinematic visuals that tell real stories. I capture emotions, stories, and moments through creative visuals.">
+  <meta property="og:image" content="https://ganeshportfolio-nni5.vercel.app/images/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <!-- Google Fonts -->
   <link
     href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap"
@@ -1006,8 +1016,8 @@
       </div>
       <div class="contact-wrapper">
         <div class="contact-info">
-          <p><i class="fas fa-phone-alt"></i> +91 9113692112</p>
-          <p><i class="fas fa-envelope"></i> ganeshbhovi2312@gmail.com</p>
+          <p><i class="fas fa-phone-alt"></i> <a href="https://wa.me/919113692112" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">+91 9113692112</a></p>
+          <p><i class="fas fa-envelope"></i> <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=ganeshbhovi2312@gmail.com&amp;su=Portfolio%20Enquiry" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">ganeshbhovi2312@gmail.com</a></p>
           <div class="social-icons">
             <a href="https://instagram.com/ganii___ganesh" target="_blank"><i class="fab fa-instagram"></i></a>
             <a href="https://www.youtube.com/@Mrchayagrahaka" target="_blank"><i class="fab fa-youtube"></i></a>
@@ -1018,7 +1028,7 @@
             <input type="text" name="name" placeholder="Your Name" required>
             <input type="email" name="email" placeholder="Email Address" required>
             <textarea name="message" rows="4" placeholder="Your Message" required></textarea>
-            <button type="submit" class="gradient-btn" id="contactSubmitBtn">Send Message</button>
+            <button type="submit" class="gradient-btn" id="whatsappBtn" value="whatsapp"><i class="fab fa-whatsapp"></i> Send on WhatsApp</button>
           </form>
         </div>
       </div>
@@ -1169,7 +1179,7 @@
       for (const [catName, catData] of Object.entries(categoriesData)) {
         const card = document.createElement('div');
         card.className = 'category-card';
-        card.innerHTML = `<img src="${catData.cover}" alt="${catName}" loading="lazy"><div class="category-overlay"><span class="category-name">${catName}</span><span class="photo-count">${catData.count} Photos</span></div><div class="view-more">View Gallery →</div>`;
+        card.innerHTML = `<img src="${catData.cover}" alt="${catName}" loading="lazy"><div class="category-overlay"><span class="category-name">${catName}</span><span class="photo-count">More</span></div><div class="view-more">View Gallery →</div>`;
         card.addEventListener('click', () => {
           let galleryHtml = '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:15px;">';
           catData.images.forEach(img => {
@@ -1397,53 +1407,20 @@
     }
   </script>
 
-  <!-- EmailJS Library -->
-  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
-
+  <!-- Contact form: send to WhatsApp -->
   <script>
-    (function () {
-      if (typeof emailjs !== 'undefined') {
-        emailjs.init("_n65NeCRTdiW4m1jv");
-      }
-    })();
-
     const contactForm = document.getElementById("contactForm");
     if (contactForm) {
       contactForm.addEventListener("submit", function (e) {
         e.preventDefault();
-
-        const submitBtn = this.querySelector('button[type="submit"]');
-        const originalText = submitBtn ? submitBtn.innerHTML : 'Send Message';
-
-        if (submitBtn) {
-          submitBtn.disabled = true;
-          submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
-        }
-
-        if (typeof emailjs !== 'undefined') {
-          emailjs.sendForm("service_aw0fmbe", "template_7sn3oio", this)
-            .then(() => {
-              alert("🔥 Message sent successfully!");
-              contactForm.reset();
-            })
-            .catch((error) => {
-              alert("❌ Error sending message. Please try again or reach out directly.");
-              console.error("EmailJS Error:", error);
-            })
-            .finally(() => {
-              if (submitBtn) {
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = originalText;
-              }
-            });
-        } else {
-          console.error("EmailJS library not loaded");
-          alert("❌ Email service temporarily unavailable. Please email directly to ganeshbhovi2312@gmail.com.");
-          if (submitBtn) {
-            submitBtn.disabled = false;
-            submitBtn.innerHTML = originalText;
-          }
-        }
+        const data = new FormData(this);
+        const text = "New portfolio enquiry\n" +
+          "Name: " + data.get("name") + "\n" +
+          "Email: " + data.get("email") + "\n" +
+          "Message: " + data.get("message");
+        const url = "https://wa.me/919113692112?text=" + encodeURIComponent(text);
+        const chat = window.open(url, "_blank");
+        if (chat) { chat.opener = null; } else { window.location.href = url; }
       });
     }
   </script>
