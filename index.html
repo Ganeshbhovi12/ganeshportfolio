@@ -21,6 +21,8 @@
     rel="stylesheet">
   <!-- Font Awesome 6 -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Professional Experience Section Styles -->
+  <link rel="stylesheet" href="css/experience.css">
   <style>
     * {
       margin: 0;
@@ -570,150 +572,7 @@
       color: white;
       cursor: pointer;
     }
-/* Posters & Graphic Designs Gallery */
-    .poster-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 30px;
-      width: 100%;
-      margin: 0 auto;
-      transition: all 0.4s ease;
-    }
 
-    /* Initially display only ONE poster, perfectly centered horizontally */
-    .poster-grid:not(.expanded) {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      width: 100%;
-    }
-
-    .poster-grid:not(.expanded) .poster-card {
-      width: 100%;
-      max-width: 440px;
-      margin: 0 auto;
-    }
-
-    .poster-grid:not(.expanded) .poster-hidden {
-      display: none !important;
-    }
-
-    /* Expanded responsive gallery */
-    .poster-grid.expanded {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
-    }
-
-    .poster-grid.expanded .poster-card {
-      width: 100%;
-      max-width: 100%;
-      margin: 0;
-    }
-
-    .poster-grid.expanded .poster-hidden {
-      display: flex !important;
-      animation: posterCardFadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    @keyframes posterCardFadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(22px) scale(0.98);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    .poster-card {
-      background: #ffffff;
-      border-radius: 20px;
-      overflow: hidden;
-      border: 1px solid rgba(0, 0, 0, 0.06);
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.04);
-      transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1), box-shadow 0.35s ease, border-color 0.35s ease;
-      display: flex;
-      flex-direction: column;
-      cursor: pointer;
-    }
-
-    .poster-card:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 20px 35px rgba(131, 58, 180, 0.18);
-      border-color: rgba(131, 58, 180, 0.3);
-    }
-
-    .poster-img-wrap {
-      width: 100%;
-      background: #f7f7f9;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .poster-card img {
-      width: 100%;
-      height: auto;
-      display: block;
-      object-fit: contain;
-      transition: transform 0.4s ease;
-    }
-
-    .poster-card:hover img {
-      transform: scale(1.025);
-    }
-
-    .poster-info {
-      padding: 16px 20px;
-      background: #ffffff;
-      margin-top: auto;
-      border-top: 1px solid rgba(0, 0, 0, 0.04);
-      text-align: center;
-    }
-
-    .poster-card h3 {
-      font-size: 1.05rem;
-      font-weight: 600;
-      color: #121212;
-      margin: 0;
-      line-height: 1.4;
-      font-family: 'Poppins', sans-serif;
-    }
-
-    .poster-more {
-      text-align: center;
-      margin-top: 36px;
-    }
-
-    @media (max-width: 950px) {
-      .poster-grid.expanded {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 20px;
-      }
-    }
-
-    @media (max-width: 600px) {
-      .poster-grid.expanded {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 14px;
-      }
-
-      .poster-grid:not(.expanded) .poster-card {
-        max-width: 100%;
-      }
-
-      .poster-info {
-        padding: 12px 10px;
-      }
-
-      .poster-card h3 {
-        font-size: 0.88rem;
-      }
-    }
     .projects-grid,
     .cert-grid {
       display: grid;
@@ -867,7 +726,7 @@
         <li><a href="#about">About</a></li>
         <li><a href="#portfolio">Portfolio</a></li>
         <li><a href="#video">Visual Stories</a></li>
-        <li><a href="#posters">Posters</a></li>
+        <li><a href="#experience">Experience</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#certificates">Achievements</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -932,59 +791,13 @@
     </div>
   </section>
 
-  <!-- Posters Section -->
-  <section id="posters" class="fade-up">
+  <!-- Experience -->
+  <section id="experience" class="experience-section fade-up">
     <div class="container">
       <div class="section-title-center">
-        <h2>Posters & Graphic Designs</h2>
-        <p style="margin-top:8px; color:#555;">Creative designs and visual storytelling</p>
+        <h2>Experience</h2>
       </div>
-
-      <div class="poster-grid" id="posterGrid">
-        <!-- First poster: Always visible & perfectly centered initially -->
-        <div class="poster-card" onclick="window.open('images/poster1.jpg', '_blank')" title="Click to view full poster">
-          <div class="poster-img-wrap">
-            <img src="images/poster1.jpg" alt="Kannada Rajyotsava Poster" loading="lazy">
-          </div>
-          <div class="poster-info">
-            <h3>Kannada Rajyotsava Poster</h3>
-          </div>
-        </div>
-
-        <!-- Remaining posters: Hidden initially -->
-        <div class="poster-card poster-hidden" onclick="window.open('images/poster2.jpeg', '_blank')" title="Click to view full poster">
-          <div class="poster-img-wrap">
-            <img src="images/poster2.jpeg" alt="Project Posters" loading="lazy">
-          </div>
-          <div class="poster-info">
-            <h3>Project Posters</h3>
-          </div>
-        </div>
-
-        <div class="poster-card poster-hidden" onclick="window.open('images/poster3.jpg', '_blank')" title="Click to view full poster">
-          <div class="poster-img-wrap">
-            <img src="images/poster3.jpg" alt="Project Promotions" loading="lazy">
-          </div>
-          <div class="poster-info">
-            <h3>Project Promotions</h3>
-          </div>
-        </div>
-
-        <div class="poster-card poster-hidden" onclick="window.open('images/poster4.png', '_blank')" title="Click to view full poster">
-          <div class="poster-img-wrap">
-            <img src="images/poster4.png" alt="Project Promotions" loading="lazy">
-          </div>
-          <div class="poster-info">
-            <h3>Project Promotions</h3>
-          </div>
-        </div>
-      </div>
-
-      <div class="poster-more">
-        <button class="gradient-btn" id="viewAllPosters" aria-expanded="false" aria-controls="posterGrid">
-          See More Posters <i class="fas fa-arrow-right"></i>
-        </button>
-      </div>
+      <div class="experience-grid" id="experienceGrid"></div>
     </div>
   </section>
 
@@ -1381,30 +1194,6 @@
         this.src = "https://randomuser.me/api/portraits/men/32.jpg";
       };
     }
-
-    // Poster Gallery: Single Centered Initially, Expand to 3x Desktop / 2x Mobile, Collapse back smoothly
-    const viewAllPosters = document.getElementById("viewAllPosters");
-    const posterGrid = document.getElementById("posterGrid");
-
-    if (viewAllPosters && posterGrid) {
-      viewAllPosters.addEventListener("click", function () {
-        const isExpanded = posterGrid.classList.toggle("expanded");
-
-        if (isExpanded) {
-          this.innerHTML = 'Show Less <i class="fas fa-arrow-up"></i>';
-          this.setAttribute('aria-expanded', 'true');
-        } else {
-          this.innerHTML = 'See More Posters <i class="fas fa-arrow-right"></i>';
-          this.setAttribute('aria-expanded', 'false');
-
-          // Smoothly scroll back to the poster section header
-          const posterSection = document.getElementById("posters");
-          if (posterSection) {
-            posterSection.scrollIntoView({ behavior: "smooth", block: "start" });
-          }
-        }
-      });
-    }
   </script>
 
   <!-- Contact form: send to WhatsApp -->
@@ -1422,6 +1211,15 @@
         const chat = window.open(url, "_blank");
         if (chat) { chat.opener = null; } else { window.location.href = url; }
       });
+    }
+  </script>
+
+  <!-- Professional Experience Reusable Config & Components -->
+  <script src="js/experience-data.js"></script>
+  <script src="js/experience-components.js"></script>
+  <script>
+    if (window.PortfolioExperience) {
+      window.PortfolioExperience.renderExperienceGrid("experienceGrid");
     }
   </script>
 </body>
